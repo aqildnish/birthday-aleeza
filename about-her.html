@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About My Beautiful Aleeza</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background: url('icon/pink-background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      background-color: #ff69b4;
+    }
+    
+    .fullscreen-canva {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      background: transparent;
+      z-index: 1;
+    }
+    
+    .pink-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #ffd6a5 100%);
+      z-index: -1;
+    }
+    
+    .music-control {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 20, 147, 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .music-control:hover {
+      background: rgba(255, 255, 255, 1);
+      transform: scale(1.1);
+    }
+    
+    .music-icon {
+      width: 20px;
+      height: 20px;
+      color: #ff1493;
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="backgroundMusic" autoplay loop preload="auto" controls style="display: none;">
+    <source src="music/The Marías - No One Noticed (Visualizer) - The Marías.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  
+  <!-- Music Control Button -->
+  <div class="music-control" onclick="toggleMusic()" title="Toggle Music">
+    <div class="music-icon" id="musicIcon">🎵</div>
+  </div>
+  
+  <div class="pink-overlay"></div>
+  <iframe class="fullscreen-canva" 
+          src="https://www.canva.com/design/DAGwfMvMRAA/zM1gz08QFKQV9XRrP65YFA/view?embed" 
+          allowfullscreen="allowfullscreen" 
+          allow="fullscreen">
+  </iframe>
+  
+  <script>
+    let music = document.getElementById('backgroundMusic');
+    let musicIcon = document.getElementById('musicIcon');
+    let isPlaying = false;
+    let hasInteracted = false;
+    
+    // Function to start music
+    function startMusic() {
+      music.volume = 0.6; // Set volume
+      const playPromise = music.play();
+      
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          musicIcon.textContent = '🎵';
+          console.log('Music playing successfully');
+        }).catch((error) => {
+          console.log('Autoplay blocked, waiting for user interaction:', error);
+          musicIcon.textContent = '🔇';
+          showPlayPrompt();
+        });
+      }
+    }
+    
+    // Show play prompt
+    function showPlayPrompt() {
+      if (!hasInteracted) {
+        musicIcon.textContent = '🔊';
+        musicIcon.style.animation = 'pulse 1s infinite';
+      }
+    }
+    
+    // Function to toggle music
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicIcon.textContent = '⏸️';
+        isPlaying = false;
+      } else {
+        hasInteracted = true;
+        music.volume = 0.6;
+        music.play().then(() => {
+          musicIcon.textContent = '🎵';
+          musicIcon.style.animation = 'none';
+          isPlaying = true;
+        }).catch((error) => {
+          console.log('Play error:', error);
+          musicIcon.textContent = '❌';
+        });
+      }
+    }
+    
+    // Force autoplay attempts
+    function forceAutoplay() {
+      // Try multiple times with delays
+      const attempts = [100, 500, 1000, 2000];
+      
+      attempts.forEach((delay, index) => {
+        setTimeout(() => {
+          if (!isPlaying && !hasInteracted) {
+            console.log(`Autoplay attempt ${index + 1}`);
+            startMusic();
+          }
+        }, delay);
+      });
+    }
+    
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      forceAutoplay();
+    });
+    
+    // Try again when window loads
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        if (!isPlaying && !hasInteracted) {
+          startMusic();
+        }
+      }, 200);
+    });
+    
+    // Immediate user interaction handlers
+    ['mousedown', 'touchstart', 'keydown', 'click'].forEach(event => {
+      document.addEventListener(event, function() {
+        if (!hasInteracted) {
+          hasInteracted = true;
+          if (!isPlaying) {
+            startMusic();
+          }
+        }
+      }, { once: true });
+    });
+    
+    // Handle audio events
+    music.addEventListener('loadeddata', () => {
+      if (!isPlaying && !hasInteracted) {
+        startMusic();
+      }
+    });
+    
+    music.addEventListener('canplaythrough', () => {
+      if (!isPlaying && !hasInteracted) {
+        startMusic();
+      }
+    });
+    
+    // CSS for pulsing animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
+</html>

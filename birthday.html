@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe4e1 0%, #fffde7 50%, #fffafc 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      overflow: hidden;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(255, 192, 203, 0.2);
+      padding: 40px 32px;
+      text-align: center;
+      max-width: 400px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #ffb6b9;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 8px #fffde7;
+    }
+    .message {
+      font-size: 1.2rem;
+      color: #ffd6a5;
+      margin-bottom: 24px;
+    }
+    .personal {
+      font-size: 1rem;
+      color: #bdbdbd;
+      margin-bottom: 16px;
+    }
+    .decor {
+      font-size: 2rem;
+      color: #ffe4e1;
+      margin-bottom: 8px;
+      animation: sparkle 2s infinite alternate;
+    }
+    @keyframes sparkle {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+    /* Confetti animation */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall 3s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) scale(1); }
+      100% { transform: translateY(100vh) scale(0.7); }
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti" id="confetti"></div>
+  <div class="container">
+    <div class="decor">💖✨🎈</div>
+    <h1>Happy Birthday, Aleeza!</h1>
+    <div class="message">Wishing you a day filled with love, joy, and beautiful moments.</div>
+    <div class="personal">(Your personal message goes here)</div>
+    <div class="decor">🌸💛🤍</div>
+  </div>
+  <script>
+    // Confetti animation
+    const colors = ['#ffb6b9', '#fffde7', '#ffd6a5'];
+    const confettiContainer = document.getElementById('confetti');
+    for (let i = 0; i < 60; i++) {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti-piece';
+      confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.top = Math.random() * -20 + 'px';
+      confetti.style.animationDelay = (Math.random() * 3) + 's';
+      confettiContainer.appendChild(confetti);
+    }
+  </script>
+</body>
+</html>
